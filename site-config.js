@@ -1,0 +1,4 @@
+window.portfolioConfig = {
+  cvUrl: "",
+  photoPath: "",
+};
