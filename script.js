@@ -624,7 +624,6 @@ function setupProjectPreviews() {
   const heading = viewer.querySelector("h2");
   const primary = viewer.querySelector(".project-viewer-primary");
   const enlarged = primary.querySelector("img");
-  const options = viewer.querySelector(".project-viewer-options");
   const status = viewer.querySelector(".project-viewer-status");
   const stage = viewer.querySelector(".project-viewer-stage");
   const media = viewer.querySelector(".project-viewer-media");
@@ -661,12 +660,10 @@ function setupProjectPreviews() {
       companionImage.src = web.currentSrc || web.src;
       companionImage.alt = web.alt;
     }
-    status.textContent = web
-      ? `Tampilan ${viewerIndex + 1} dari ${viewerSlides.length}. Mobile: ${image.dataset.screen}. Web: ${web.dataset.screen}.`
+    const description = web ? `Mobile ${image.dataset.screen}, web ${web.dataset.screen}` : image.dataset.screen;
+    status.textContent = viewerSlides.length > 1
+      ? `Tampilan ${viewerIndex + 1} dari ${viewerSlides.length}. ${description}.`
       : "";
-    for (const [position, option] of [...options.children].entries()) {
-      option.setAttribute("aria-pressed", String(position === viewerIndex));
-    }
   }
 
   function setViewerSlides(slides, index) {
@@ -677,19 +674,7 @@ function setupProjectPreviews() {
     media.classList.toggle("project-device-pair", paired);
     primary.classList.toggle("project-phone", paired);
     companion.hidden = !paired;
-    options.replaceChildren();
-    options.hidden = paired || !hasMultipleSlides;
     for (const arrow of arrows) arrow.hidden = !hasMultipleSlides;
-    if (!options.hidden) {
-      const buttons = slides.map(({ image }, position) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = image.dataset.screen;
-        button.addEventListener("click", () => showViewerSlide(position));
-        return button;
-      });
-      options.append(...buttons);
-    }
     showViewerSlide(index);
   }
 

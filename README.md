@@ -2,6 +2,8 @@
 
 Portofolio satu halaman dengan HTML, CSS, dan JavaScript. Seluruh gambar dan ikon disimpan di folder proyek.
 
+Untuk melanjutkan desain situs, baca [panduan desain](DESAIN.md).
+
 ## Buka di VS Code
 
 1. Ekstrak ZIP, lalu buka folder `portofolio-hafizh` lewat **File → Open Folder**.
