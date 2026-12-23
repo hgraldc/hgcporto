@@ -36,13 +36,24 @@
     return { texture, width, height };
   }
 
-  window.createPortfolioOrbit3D = (snippets, outputContexts, getLayerOpacities) => {
+  window.createPortfolioOrbit3D = (
+    snippets,
+    outputContexts,
+    getLayerOpacities,
+  ) => {
     const three = window.THREE;
     if (!three) return null;
 
     const canvas = document.createElement("canvas");
-    const options = { alpha: true, antialias: true, powerPreference: "low-power", preserveDrawingBuffer: true };
-    const gl = canvas.getContext("webgl2", options) ?? canvas.getContext("webgl", options);
+    const options = {
+      alpha: true,
+      antialias: true,
+      powerPreference: "low-power",
+      preserveDrawingBuffer: true,
+    };
+    const gl =
+      canvas.getContext("webgl2", options) ??
+      canvas.getContext("webgl", options);
     if (!gl) return null;
 
     let renderer;
@@ -97,7 +108,10 @@
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
 
-      fieldHeight = 2 * camera.position.z * Math.tan(three.MathUtils.degToRad(camera.fov / 2));
+      fieldHeight =
+        2 *
+        camera.position.z *
+        Math.tan(three.MathUtils.degToRad(camera.fov / 2));
       fieldWidth = fieldHeight * camera.aspect;
 
       const fontSize = Math.max(8, Math.min(14, Math.round(width / 43)));
@@ -112,8 +126,12 @@
           }
         }
       }
-      const allowance = Math.max(...cards.map((card) => card.label.width)) * 0.58 + 13;
-      pixelRadius = Math.max(0, Math.min(width * 0.31, width * 0.45 - allowance));
+      const allowance =
+        Math.max(...cards.map((card) => card.label.width)) * 0.58 + 13;
+      pixelRadius = Math.max(
+        0,
+        Math.min(width * 0.31, width * 0.45 - allowance),
+      );
     }
 
     function paint(rotation, { x, y }) {
@@ -133,13 +151,13 @@
           if (!mesh.visible) return;
 
           mesh.position.set(
-            fieldWidth * (0.049 + side * pixelRadius / width),
+            fieldWidth * (0.049 + (side * pixelRadius) / width),
             fieldHeight * (-0.147 - depth * 0.129 + side * 0.085),
             depth * 1.07,
           );
           mesh.rotation.set(
             -0.11 - depth * 0.16 - y * 0.29,
-            side * 0.50 + x * 0.42,
+            side * 0.5 + x * 0.42,
             -side * 0.12 + x * 0.07,
           );
           mesh.scale.set(widthInWorld, heightInWorld, 1);

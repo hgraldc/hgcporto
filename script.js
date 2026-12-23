@@ -75,7 +75,10 @@ function setupMenu() {
     menu.classList.toggle("is-open", expanded);
     menu.inert = compact.matches && !expanded;
     button.setAttribute("aria-expanded", String(expanded));
-    button.setAttribute("aria-label", expanded ? "Tutup navigasi" : "Buka navigasi");
+    button.setAttribute(
+      "aria-label",
+      expanded ? "Tutup navigasi" : "Buka navigasi",
+    );
   }
 
   function syncViewport() {
@@ -85,7 +88,9 @@ function setupMenu() {
     setMenu(false);
   }
 
-  button.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
+  button.addEventListener("click", () =>
+    setMenu(!menu.classList.contains("is-open")),
+  );
   menu.addEventListener("click", (event) => {
     if (compact.matches && event.target.closest("a")) setMenu(false);
   });
@@ -96,7 +101,8 @@ function setupMenu() {
   });
   document.addEventListener("click", (event) => {
     if (!menu.classList.contains("is-open")) return;
-    if (!menu.contains(event.target) && !button.contains(event.target)) setMenu(false);
+    if (!menu.contains(event.target) && !button.contains(event.target))
+      setMenu(false);
   });
   compact.addEventListener("change", syncViewport);
   syncViewport();
@@ -253,11 +259,18 @@ function setupOrbit() {
   let inView = true;
   const pointer = { x: 0, y: 0 };
   const target = { x: 0, y: 0 };
-  const orbit3D = window.createPortfolioOrbit3D?.(snippets, contexts, layerOpacities);
+  const orbit3D = window.createPortfolioOrbit3D?.(
+    snippets,
+    contexts,
+    layerOpacities,
+  );
 
   function layerOpacities(depth) {
     const opacity = 0.62 + (depth + 1) * 0.18;
-    const phase = Math.max(0, Math.min(1, (depth + transitionDepth) / (2 * transitionDepth)));
+    const phase = Math.max(
+      0,
+      Math.min(1, (depth + transitionDepth) / (2 * transitionDepth)),
+    );
     const front = opacity * phase * phase * (3 - 2 * phase);
     return [(opacity - front) / (1 - front), front];
   }
@@ -316,7 +329,8 @@ function setupOrbit() {
     }
     const rendered3D = orbit3D?.paint(rotation, pointer);
     const renderer = rendered3D ? "three" : "canvas";
-    if (stage.dataset.orbitRenderer !== renderer) stage.dataset.orbitRenderer = renderer;
+    if (stage.dataset.orbitRenderer !== renderer)
+      stage.dataset.orbitRenderer = renderer;
     if (rendered3D) return;
 
     const fontSize = Math.max(8, Math.min(14, width / 43));
@@ -357,8 +371,7 @@ function setupOrbit() {
       pointer.x += (target.x - pointer.x) * response;
       pointer.y += (target.y - pointer.y) * response;
       rotation =
-        (rotation + (elapsed / turnDuration) * Math.PI * 2) %
-        (Math.PI * 2);
+        (rotation + (elapsed / turnDuration) * Math.PI * 2) % (Math.PI * 2);
     }
     lastTime = now;
     paint();
@@ -397,8 +410,14 @@ function setupOrbit() {
   stage.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse" || !canMove()) return;
     const bounds = stage.getBoundingClientRect();
-    target.x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width) * 2 - 1));
-    target.y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height) * 2 - 1));
+    target.x = Math.max(
+      -1,
+      Math.min(1, ((event.clientX - bounds.left) / bounds.width) * 2 - 1),
+    );
+    target.y = Math.max(
+      -1,
+      Math.min(1, ((event.clientY - bounds.top) / bounds.height) * 2 - 1),
+    );
   });
   stage.addEventListener("pointerleave", () => {
     target.x = 0;
@@ -431,9 +450,7 @@ function setupScrollEffects() {
   const stage = hero.querySelector(".hero-art");
   const timelines = [...document.querySelectorAll(".timeline")];
   const media = [
-    ...document.querySelectorAll(
-      ".project-device, [data-scroll-layer]",
-    ),
+    ...document.querySelectorAll(".project-device, [data-scroll-layer]"),
   ];
   progress.hidden = false;
   let pending = 0;
@@ -446,7 +463,10 @@ function setupScrollEffects() {
     const small = window.innerWidth <= 760;
     const shifts = media.flatMap((element) => {
       const layer = element.dataset.scrollLayer;
-      const anchor = layer === "skill" || layer === "certificate" ? element : element.parentElement;
+      const anchor =
+        layer === "skill" || layer === "certificate"
+          ? element
+          : element.parentElement;
       const {
         top,
         bottom,
@@ -455,7 +475,8 @@ function setupScrollEffects() {
       if (bottom < -50 || top > height + 50) return [];
       const pace = layer ? 0.027 : 0.036;
       const limit = layer === "skill" || layer === "certificate" ? 8 : 15;
-      const shift = (height / 2 - top - layerHeight / 2) * pace * (small ? 0.58 : 1);
+      const shift =
+        (height / 2 - top - layerHeight / 2) * pace * (small ? 0.58 : 1);
       return [[element, Math.max(-limit, Math.min(limit, shift))]];
     });
 
@@ -491,8 +512,12 @@ function setupScrollEffects() {
     if (motionIsPaused()) return;
     for (const timeline of timelines) {
       const bounds = timeline.getBoundingClientRect();
-      const fill = (window.innerHeight * 0.87 - bounds.top) / (bounds.height || 1);
-      timeline.style.setProperty("--timeline-fill", String(Math.max(0, Math.min(1, fill))));
+      const fill =
+        (window.innerHeight * 0.87 - bounds.top) / (bounds.height || 1);
+      timeline.style.setProperty(
+        "--timeline-fill",
+        String(Math.max(0, Math.min(1, fill))),
+      );
     }
   }
   function queueProgress() {
@@ -559,13 +584,21 @@ function setupCardMotion() {
   for (const card of document.querySelectorAll(
     ".feature, .project-tile, .credential-item, .timeline-card, .achievement-card",
   )) {
-    const hasGlint = card.matches(".credential-item, .timeline-card, .achievement-card");
+    const hasGlint = card.matches(
+      ".credential-item, .timeline-card, .achievement-card",
+    );
     const hasTilt = !card.classList.contains("timeline-card");
     card.addEventListener("pointermove", (event) => {
       if (event.pointerType !== "mouse" || motionIsPaused()) return;
       const bounds = card.getBoundingClientRect();
-      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-      const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+      const x = Math.max(
+        0,
+        Math.min(1, (event.clientX - bounds.left) / bounds.width),
+      );
+      const y = Math.max(
+        0,
+        Math.min(1, (event.clientY - bounds.top) / bounds.height),
+      );
       if (hasTilt) {
         card.style.setProperty("--turn-x", `${(0.5 - y) * 11}deg`);
         card.style.setProperty("--turn-y", `${(x - 0.5) * 14}deg`);
@@ -578,7 +611,13 @@ function setupCardMotion() {
       }
     });
     card.addEventListener("pointerleave", () => {
-      for (const property of ["--turn-x", "--turn-y", "--art-lift", "--glint-x", "--glint-y"])
+      for (const property of [
+        "--turn-x",
+        "--turn-y",
+        "--art-lift",
+        "--glint-x",
+        "--glint-y",
+      ])
         card.style.removeProperty(property);
     });
   }
@@ -591,11 +630,22 @@ function setupProjectSwipe(surface, advance) {
   surface.addEventListener("pointerdown", (event) => {
     didSwipe = false;
     swipe = undefined;
-    if (!event.isPrimary || event.button !== 0 || !event.target.matches("img")) return;
-    const mouseDrag = event.pointerType === "mouse" && surface.classList.contains("project-device-pair");
+    if (!event.isPrimary || event.button !== 0 || !event.target.matches("img"))
+      return;
+    const mouseDrag =
+      event.pointerType === "mouse" &&
+      surface.classList.contains("project-device-pair");
     if (!mouseDrag && event.pointerType !== "touch") return;
-    const distance = Math.max(24, Math.min(44, event.target.clientWidth * 0.44));
-    swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, distance };
+    const distance = Math.max(
+      24,
+      Math.min(44, event.target.clientWidth * 0.44),
+    );
+    swipe = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      distance,
+    };
     if (mouseDrag) event.target.setPointerCapture(event.pointerId);
   });
 
@@ -610,11 +660,17 @@ function setupProjectSwipe(surface, advance) {
     }
   });
 
-  surface.addEventListener("pointercancel", () => { swipe = undefined; });
-  surface.addEventListener("click", (event) => {
-    if (didSwipe && event.detail > 0) event.preventDefault();
-    didSwipe = false;
-  }, { capture: true });
+  surface.addEventListener("pointercancel", () => {
+    swipe = undefined;
+  });
+  surface.addEventListener(
+    "click",
+    (event) => {
+      if (didSwipe && event.detail > 0) event.preventDefault();
+      didSwipe = false;
+    },
+    { capture: true },
+  );
 }
 
 function setupProjectPreviews() {
@@ -660,10 +716,13 @@ function setupProjectPreviews() {
       companionImage.src = web.currentSrc || web.src;
       companionImage.alt = web.alt;
     }
-    const description = web ? `Mobile ${image.dataset.screen}, web ${web.dataset.screen}` : image.dataset.screen;
-    status.textContent = viewerSlides.length > 1
-      ? `Tampilan ${viewerIndex + 1} dari ${viewerSlides.length}. ${description}.`
-      : "";
+    const description = web
+      ? `Mobile ${image.dataset.screen}, web ${web.dataset.screen}`
+      : image.dataset.screen;
+    status.textContent =
+      viewerSlides.length > 1
+        ? `Tampilan ${viewerIndex + 1} dari ${viewerSlides.length}. ${description}.`
+        : "";
   }
 
   function setViewerSlides(slides, index) {
@@ -679,10 +738,19 @@ function setupProjectPreviews() {
   }
 
   for (const arrow of arrows) {
-    arrow.addEventListener("click", () => showViewerSlide(viewerIndex + Number(arrow.dataset.step)));
+    arrow.addEventListener("click", () =>
+      showViewerSlide(viewerIndex + Number(arrow.dataset.step)),
+    );
   }
   viewer.addEventListener("keydown", (event) => {
-    if (viewerSlides.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (
+      viewerSlides.length < 2 ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    )
+      return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     showViewerSlide(viewerIndex + (event.key === "ArrowLeft" ? -1 : 1));
@@ -696,11 +764,15 @@ function setupProjectPreviews() {
     const title = card.querySelector("h3, h4").textContent;
     const frame = card.querySelector(".project-frame");
     const phone = frame.querySelector(".project-phone");
-    const webSlides = frame.querySelectorAll(".project-device-pair .project-laptop .project-slide");
-    const slides = [...(phone ?? frame).querySelectorAll(".project-slide")].map((image, index) => ({
-      image,
-      web: webSlides[index],
-    }));
+    const webSlides = frame.querySelectorAll(
+      ".project-device-pair .project-laptop .project-slide",
+    );
+    const slides = [...(phone ?? frame).querySelectorAll(".project-slide")].map(
+      (image, index) => ({
+        image,
+        web: webSlides[index],
+      }),
+    );
     const links = [...card.querySelectorAll("[data-project-view]")];
     let selected = 0;
 
@@ -708,7 +780,14 @@ function setupProjectPreviews() {
       link.setAttribute("aria-label", "Lihat tampilan " + title);
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", (event) => {
-        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (
+          event.defaultPrevented ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
         event.preventDefault();
         heading.textContent = title;
         setViewerSlides(slides, selected);
@@ -737,8 +816,13 @@ function setupProjectPreviews() {
     }
 
     function canRotate() {
-      return visible && !document.hidden && !viewer.open && !motionIsPaused()
-        && !card.querySelector(":focus-visible");
+      return (
+        visible &&
+        !document.hidden &&
+        !viewer.open &&
+        !motionIsPaused() &&
+        !card.querySelector(":focus-visible")
+      );
     }
 
     function schedule() {
@@ -765,10 +849,13 @@ function setupProjectPreviews() {
       });
     }
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([entry]) => {
-        visible = entry.intersectionRatio >= 0.25;
-        schedule();
-      }, { threshold: 0.25 }).observe(frame);
+      new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.intersectionRatio >= 0.25;
+          schedule();
+        },
+        { threshold: 0.25 },
+      ).observe(frame);
     }
     card.addEventListener("focusin", schedule);
     card.addEventListener("focusout", () => queueMicrotask(schedule));
